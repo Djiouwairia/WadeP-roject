@@ -1,0 +1,134 @@
+version: '3.8'
+
+x-common-env: &common-env
+  DB_USERNAME: root
+  DB_PASSWORD: wade2024
+  EUREKA_USER: wade
+  EUREKA_PASSWORD: wade2024
+  JWT_SECRET: wade-super-secret-key-2024-minimum-256-bits-pour-hs256-securite-maximale
+
+services:
+
+  mysql:
+    image: mysql:8.0
+    container_name: wade-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: wade2024
+    ports: ["3306:3306"]
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    networks: [wade-network]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pwade2024"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  wade-eureka-server:
+    build: ./wade-eureka-server
+    container_name: wade-eureka-server
+    ports: ["8761:8761"]
+    environment:
+      EUREKA_USER: wade
+      EUREKA_PASSWORD: wade2024
+    networks: [wade-network]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "-u", "wade:wade2024", "http://localhost:8761/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  wade-auth-service:
+    build: ./wade-auth-service
+    container_name: wade-auth-service
+    ports: ["8081:8081"]
+    environment:
+      <<: *common-env
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/wade_auth_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://wade:wade2024@wade-eureka-server:8761/eureka/
+    depends_on:
+      wade-eureka-server: {condition: service_healthy}
+      mysql: {condition: service_healthy}
+    networks: [wade-network]
+
+  wade-boutique-service:
+    build: ./wade-boutique-service
+    container_name: wade-boutique-service
+    ports: ["8082:8082"]
+    environment:
+      <<: *common-env
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/wade_boutique_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://wade:wade2024@wade-eureka-server:8761/eureka/
+    depends_on:
+      wade-eureka-server: {condition: service_healthy}
+      mysql: {condition: service_healthy}
+    networks: [wade-network]
+
+  wade-product-service:
+    build: ./wade-product-service
+    container_name: wade-product-service
+    ports: ["8083:8083"]
+    environment:
+      <<: *common-env
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/wade_product_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://wade:wade2024@wade-eureka-server:8761/eureka/
+    depends_on:
+      wade-eureka-server: {condition: service_healthy}
+      mysql: {condition: service_healthy}
+    networks: [wade-network]
+
+  wade-sales-service:
+    build: ./wade-sales-service
+    container_name: wade-sales-service
+    ports: ["8084:8084"]
+    environment:
+      <<: *common-env
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/wade_sales_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://wade:wade2024@wade-eureka-server:8761/eureka/
+    depends_on:
+      wade-eureka-server: {condition: service_healthy}
+      mysql: {condition: service_healthy}
+    networks: [wade-network]
+
+  wade-notification-service:
+    build: ./wade-notification-service
+    container_name: wade-notification-service
+    ports: ["8085:8085"]
+    environment:
+      <<: *common-env
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/wade_notification_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://wade:wade2024@wade-eureka-server:8761/eureka/
+    depends_on:
+      wade-eureka-server: {condition: service_healthy}
+      mysql: {condition: service_healthy}
+    networks: [wade-network]
+
+  wade-api-gateway:
+    build: ./wade-api-gateway
+    container_name: wade-api-gateway
+    ports: ["8080:8080"]
+    environment:
+      <<: *common-env
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://wade:wade2024@wade-eureka-server:8761/eureka/
+    depends_on:
+      wade-eureka-server: {condition: service_healthy}
+    networks: [wade-network]
+
+  wade-frontend:
+    build: ./wade-frontend
+    container_name: wade-frontend
+    ports: ["3000:3000"]
+    environment:
+      NEXT_PUBLIC_API_URL: http://wade-api-gateway:8080
+    depends_on: [wade-api-gateway]
+    networks: [wade-network]
+
+volumes:
+  mysql_data:
+
+networks:
+  wade-network:
+    driver: bridge
