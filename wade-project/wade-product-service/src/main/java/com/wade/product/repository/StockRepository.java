@@ -11,14 +11,14 @@ import java.util.Optional;
 
 // ─── CategorieRepository ─────────────────────────────────────────
 @Repository
-interface CategorieRepository extends JpaRepository<com.wade.product.entity.Categorie, Long> {
+public interface CategorieRepository extends JpaRepository<com.wade.product.entity.Categorie, Long> {
     List<com.wade.product.entity.Categorie> findByBoutiqueId(Long boutiqueId);
     boolean existsByNomIgnoreCaseAndBoutiqueId(String nom, Long boutiqueId);
 }
 
 // ─── ProduitRepository ───────────────────────────────────────────
 @Repository
-interface ProduitRepository extends JpaRepository<com.wade.product.entity.Produit, Long> {
+public interface ProduitRepository extends JpaRepository<com.wade.product.entity.Produit, Long> {
 
     Page<com.wade.product.entity.Produit> findByBoutiqueIdAndActifTrue(Long boutiqueId, Pageable pageable);
 
@@ -37,7 +37,7 @@ interface ProduitRepository extends JpaRepository<com.wade.product.entity.Produi
 
 // ─── StockRepository ─────────────────────────────────────────────
 @Repository
-interface StockRepository extends JpaRepository<com.wade.product.entity.Stock, Long> {
+public interface StockRepository extends JpaRepository<com.wade.product.entity.Stock, Long> {
 
     Optional<com.wade.product.entity.Stock> findByProduitId(Long produitId);
 
@@ -52,7 +52,7 @@ interface StockRepository extends JpaRepository<com.wade.product.entity.Stock, L
 
 // ─── MouvementStockRepository ────────────────────────────────────
 @Repository
-interface MouvementStockRepository extends JpaRepository<MouvementStock, Long> {
+public interface MouvementStockRepository extends JpaRepository<MouvementStock, Long> {
 
     Page<MouvementStock> findByBoutiqueIdOrderByCreatedAtDesc(Long boutiqueId, Pageable pageable);
 

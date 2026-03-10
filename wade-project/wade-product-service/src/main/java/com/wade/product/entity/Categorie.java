@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "categories", uniqueConstraints = @UniqueConstraint(columnNames = {"nom", "boutique_id"}))
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
-class Categorie {
+public class Categorie {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
@@ -33,7 +33,7 @@ class Categorie {
 @Entity
 @Table(name = "produits")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
-class Produit {
+public class Produit {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
@@ -42,7 +42,7 @@ class Produit {
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "categorie_id")
-    private Categorie categorie;
+    public Categorie categorie;
 
     @Column(name = "boutique_id", nullable = false)
     private Long boutiqueId;
@@ -77,7 +77,7 @@ class Produit {
 @Entity
 @Table(name = "stocks")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
-class Stock {
+public class Stock {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
