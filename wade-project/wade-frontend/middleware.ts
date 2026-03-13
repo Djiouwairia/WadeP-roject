@@ -8,9 +8,9 @@ export function middleware(request: NextRequest) {
   const userRole = request.cookies.get('wade_user_role')?.value
 
   // Autoriser les chemins publics
-  if (PUBLIC_PATHS.some(p => pathname.startsWith(p))) {
-    // Si déjà connecté, rediriger vers le bon dashboard
-    if (token && userRole && pathname === '/login') {
+  if (PUBLIC_PATHS.some(p => pathname === p || pathname.startsWith(p) && p !== '/')) {
+    // Si déjà connecté et qu'on accède à login ou à la racine, rediriger vers le bon dashboard
+    if (token && userRole && (pathname === '/login' || pathname === '/')) {
       return NextResponse.redirect(new URL(getDashboardUrl(userRole), request.url))
     }
     return NextResponse.next()
