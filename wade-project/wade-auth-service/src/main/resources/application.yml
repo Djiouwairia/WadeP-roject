@@ -6,9 +6,9 @@ spring:
     name: wade-auth-service
 
   datasource:
-    url: jdbc:mysql://localhost:3306/wade_auth_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    url: jdbc:mysql://localhost:3306/wade_auth_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
     username: ${DB_USERNAME:root}
-    password: ${DB_PASSWORD:wade2024}
+    password: ${DB_PASSWORD:}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
@@ -36,8 +36,8 @@ spring:
 wade:
   jwt:
     secret: ${JWT_SECRET:wade-super-secret-key-2024-minimum-256-bits-pour-hs256-securite-maximale}
-    access-token-expiration: 900000       # 15 minutes en ms
-    refresh-token-expiration: 604800000   # 7 jours en ms
+    access-token-expiration: 900000 # 15 minutes en ms
+    refresh-token-expiration: 604800000 # 7 jours en ms
   trial:
     duration-days: 14
   subscription:
@@ -47,7 +47,7 @@ wade:
 eureka:
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: http://${EUREKA_USER:wade}:${EUREKA_PASSWORD:wade2024}@localhost:8761/eureka/
   instance:
     prefer-ip-address: true
 

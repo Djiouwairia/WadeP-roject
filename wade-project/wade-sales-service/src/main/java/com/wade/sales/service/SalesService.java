@@ -24,7 +24,7 @@ public class SalesService {
     private final ProductServiceClient productClient;
 
     // ─────────────────────────────────────────────
-    //  CRÉER UNE VENTE
+    // CRÉER UNE VENTE
     // ─────────────────────────────────────────────
 
     public VenteResponse creerVente(CreateVenteRequest req) {
@@ -87,8 +87,7 @@ public class SalesService {
                         "quantite", itemReq.getQuantite(),
                         "motif", "Vente #" + venteId,
                         "referenceVente", venteId,
-                        "userId", req.getGestionnaireId()
-                );
+                        "userId", req.getGestionnaireId());
                 productClient.enregistrerMouvement(mouvementReq);
             } catch (Exception e) {
                 // Non bloquant : la vente est enregistrée même si le stock échoue
@@ -101,7 +100,7 @@ public class SalesService {
     }
 
     // ─────────────────────────────────────────────
-    //  ANNULER UNE VENTE
+    // ANNULER UNE VENTE
     // ─────────────────────────────────────────────
 
     public VenteResponse annulerVente(Long id, AnnulerVenteRequest req) {
@@ -123,8 +122,7 @@ public class SalesService {
                         "type", "RETOUR",
                         "quantite", item.getQuantite(),
                         "motif", "Annulation vente #" + id,
-                        "referenceVente", id
-                ));
+                        "referenceVente", id));
             } catch (Exception e) {
                 log.error("Échec restitution stock produit #{}: {}", item.getProduitId(), e.getMessage());
             }
@@ -135,7 +133,7 @@ public class SalesService {
     }
 
     // ─────────────────────────────────────────────
-    //  LISTE & DÉTAIL
+    // LISTE & DÉTAIL
     // ─────────────────────────────────────────────
 
     @Transactional(readOnly = true)
@@ -161,14 +159,14 @@ public class SalesService {
     }
 
     // ─────────────────────────────────────────────
-    //  RAPPORTS
+    // RAPPORTS
     // ─────────────────────────────────────────────
 
     @Transactional(readOnly = true)
     public DashboardOwnerResponse getDashboardOwner(Long boutiqueId) {
         LocalDateTime debutJour = LocalDate.now().atStartOfDay();
-        LocalDateTime finJour   = LocalDate.now().atTime(LocalTime.MAX);
-        LocalDateTime hier      = debutJour.minusDays(1);
+        LocalDateTime finJour = LocalDate.now().atTime(LocalTime.MAX);
+        LocalDateTime hier = debutJour.minusDays(1);
         LocalDateTime debutSemaine = debutJour.minusDays(6);
         LocalDateTime debutMois = debutJour.withDayOfMonth(1);
 
@@ -181,7 +179,7 @@ public class SalesService {
                     .build();
         }).toList();
 
-        List<Object[]> top = venteRepo.topProduits(boutiqueId, debutSemaine, 5);
+        List<Object[]> top = venteRepo.topProduits(boutiqueId, debutSemaine, PageRequest.of(0, 5));
         List<TopProduit> topProduits = top.stream().map(r -> TopProduit.builder()
                 .produitId(((Number) r[0]).longValue())
                 .nom((String) r[1])
@@ -203,10 +201,10 @@ public class SalesService {
     @Transactional(readOnly = true)
     public RapportJournalierResponse getRapportJournalier(Long boutiqueId, LocalDate date) {
         LocalDateTime debut = date.atStartOfDay();
-        LocalDateTime fin   = date.atTime(LocalTime.MAX);
+        LocalDateTime fin = date.atTime(LocalTime.MAX);
 
         BigDecimal ca = venteRepo.sumVentesPeriode(boutiqueId, debut, fin);
-        long count    = venteRepo.countVentesPeriode(boutiqueId, debut, fin);
+        long count = venteRepo.countVentesPeriode(boutiqueId, debut, fin);
 
         List<VenteResponse> dernieres = venteRepo
                 .findByBoutiqueIdOrderByCreatedAtDesc(boutiqueId,
@@ -222,7 +220,7 @@ public class SalesService {
     }
 
     // ─────────────────────────────────────────────
-    //  HELPERS
+    // HELPERS
     // ─────────────────────────────────────────────
 
     private Vente findById(Long id) {

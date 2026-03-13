@@ -1,0 +1,47 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: wade-sales-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/wade_sales_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://${EUREKA_USER:wade}:${EUREKA_PASSWORD:wade2024}@localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+# Feign vers product-service pour déduire le stock après une vente
+feign:
+  client:
+    config:
+      wade-product-service:
+        connectTimeout: 5000
+        readTimeout: 5000
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.wade.sales: DEBUG

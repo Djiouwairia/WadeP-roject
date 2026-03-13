@@ -1,19 +1,14 @@
 package com.wade.product.entity;
 
 import jakarta.persistence.*;
-import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
-
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-// ─── Categorie ───────────────────────────────────────────────────
 @Entity
-@Table(name = "categories", uniqueConstraints = @UniqueConstraint(columnNames = {"nom", "boutique_id"}))
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
+@Table(name = "categories", uniqueConstraints = @UniqueConstraint(columnNames = { "nom", "boutique_id" }))
 public class Categorie {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false)
@@ -27,76 +22,85 @@ public class Categorie {
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
-}
 
-// ─── Produit ─────────────────────────────────────────────────────
-@Entity
-@Table(name = "produits")
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
-public class Produit {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    public Categorie() {
+    }
 
-    @Column(nullable = false)
-    private String nom;
+    public Categorie(Long id, String nom, Long boutiqueId, String description) {
+        this.id = id;
+        this.nom = nom;
+        this.boutiqueId = boutiqueId;
+        this.description = description;
+    }
 
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "categorie_id")
-    public Categorie categorie;
+    public static CategorieBuilder builder() {
+        return new CategorieBuilder();
+    }
 
-    @Column(name = "boutique_id", nullable = false)
-    private Long boutiqueId;
+    public Long getId() {
+        return id;
+    }
 
-    @Column(name = "prix_achat", precision = 12, scale = 2)
-    private BigDecimal prixAchat;
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-    @Column(name = "prix_vente", nullable = false, precision = 12, scale = 2)
-    private BigDecimal prixVente;
+    public String getNom() {
+        return nom;
+    }
 
-    private String description;
+    public void setNom(String nom) {
+        this.nom = nom;
+    }
 
-    @Column(name = "image_url")
-    private String imageUrl;
+    public Long getBoutiqueId() {
+        return boutiqueId;
+    }
 
-    @Column(name = "code_barre")
-    private String codeBarre;
+    public void setBoutiqueId(Long boutiqueId) {
+        this.boutiqueId = boutiqueId;
+    }
 
-    @Builder.Default
-    private boolean actif = true;
+    public String getDescription() {
+        return description;
+    }
 
-    @CreationTimestamp
-    @Column(name = "created_at", updatable = false)
-    private LocalDateTime createdAt;
+    public void setDescription(String description) {
+        this.description = description;
+    }
 
-    @UpdateTimestamp
-    @Column(name = "updated_at")
-    private LocalDateTime updatedAt;
-}
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
 
-// ─── Stock ───────────────────────────────────────────────────────
-@Entity
-@Table(name = "stocks")
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
-public class Stock {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    public static class CategorieBuilder {
+        private Long id;
+        private String nom;
+        private Long boutiqueId;
+        private String description;
 
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "produit_id", unique = true)
-    private Produit produit;
+        public CategorieBuilder id(Long id) {
+            this.id = id;
+            return this;
+        }
 
-    @Column(nullable = false)
-    @Builder.Default
-    private int quantite = 0;
+        public CategorieBuilder nom(String nom) {
+            this.nom = nom;
+            return this;
+        }
 
-    @Column(name = "quantite_min_alerte")
-    @Builder.Default
-    private int quantiteMinAlerte = 5;
+        public CategorieBuilder boutiqueId(Long boutiqueId) {
+            this.boutiqueId = boutiqueId;
+            return this;
+        }
 
-    @Column(name = "derniere_mise_a_jour")
-    private LocalDateTime derniereMiseAJour;
+        public CategorieBuilder description(String description) {
+            this.description = description;
+            return this;
+        }
 
-    @UpdateTimestamp
-    @Column(name = "updated_at")
-    private LocalDateTime updatedAt;
+        public Categorie build() {
+            return new Categorie(id, nom, boutiqueId, description);
+        }
+    }
 }

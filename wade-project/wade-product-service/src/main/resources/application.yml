@@ -6,9 +6,9 @@ spring:
     name: wade-product-service
 
   datasource:
-    url: jdbc:mysql://localhost:3306/wade_product_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    url: jdbc:mysql://localhost:3306/wade_product_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
     username: ${DB_USERNAME:root}
-    password: ${DB_PASSWORD:wade2024}
+    password: ${DB_PASSWORD:}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
@@ -28,7 +28,7 @@ eureka:
 
 wade:
   stock:
-    alerte-defaut-quantite: 5  # seuil d'alerte stock par défaut
+    [alerte-defaut-quantite]: 5 # seuil d'alerte stock par défaut
 
 springdoc:
   api-docs:

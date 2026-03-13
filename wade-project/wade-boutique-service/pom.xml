@@ -11,7 +11,7 @@
     </parent>
 
     <artifactId>wade-boutique-service</artifactId>
-    <description>WADE - Boutiques, Abonnements & Paiements</description>
+    <description>WADE - Boutiques, Abonnements &amp; Paiements</description>
 
     <dependencies>
         <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-web</artifactId></dependency>
@@ -25,5 +25,6 @@
         <dependency><groupId>org.springframework.cloud</groupId><artifactId>spring-cloud-starter-openfeign</artifactId></dependency>
         <!-- Scheduling pour la suspension automatique -->
         <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-quartz</artifactId></dependency>
+        <dependency><groupId>org.projectlombok</groupId><artifactId>lombok</artifactId><optional>true</optional></dependency>
     </dependencies>
 </project>

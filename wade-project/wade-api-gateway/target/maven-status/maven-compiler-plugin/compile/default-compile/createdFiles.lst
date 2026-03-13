@@ -1,0 +1,3 @@
+com\wade\gateway\filter\JwtAuthGatewayFilter$Config.class
+com\wade\gateway\filter\JwtAuthGatewayFilter.class
+com\wade\gateway\WadeApiGatewayApplication.class

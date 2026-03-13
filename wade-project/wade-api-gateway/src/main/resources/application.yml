@@ -1,0 +1,85 @@
+server:
+    port: 8080
+
+spring:
+    application:
+        name: wade-api-gateway
+
+    cloud:
+        gateway:
+            discovery:
+                locator:
+                    enabled: true
+                    lower-case-service-id: true
+            routes:
+                # Auth Service
+                - id: wade-auth-service
+                  uri: lb://wade-auth-service
+                  predicates:
+                      - Path=/api/v1/auth/**
+                  filters:
+                      - RewritePath=/api/v1/auth/(?<segment>.*), /${segment}
+
+                # Boutique Service
+                - id: wade-boutique-service
+                  uri: lb://wade-boutique-service
+                  predicates:
+                      - Path=/api/v1/boutiques/**
+                  filters:
+                      - JwtAuthGatewayFilter
+                      - RewritePath=/api/v1/boutiques/(?<segment>.*), /api/v1/boutiques/${segment}
+
+                # Product Service
+                - id: wade-product-service
+                  uri: lb://wade-product-service
+                  predicates:
+                      - Path=/api/v1/products/**
+                  filters:
+                      - JwtAuthGatewayFilter
+                      - RewritePath=/api/v1/products/(?<segment>.*), /api/v1/products/${segment}
+
+                # Sales Service
+                - id: wade-sales-service
+                  uri: lb://wade-sales-service
+                  predicates:
+                      - Path=/api/v1/sales/**
+                  filters:
+                      - JwtAuthGatewayFilter
+                      - RewritePath=/api/v1/sales/(?<segment>.*), /api/v1/sales/${segment}
+
+                # Notification Service
+                - id: wade-notification-service
+                  uri: lb://wade-notification-service
+                  predicates:
+                      - Path=/api/v1/notifications/**
+                  filters:
+                      - JwtAuthGatewayFilter
+                      - RewritePath=/api/v1/notifications/(?<segment>.*), /api/v1/notifications/${segment}
+
+eureka:
+    client:
+        service-url:
+            defaultZone: http://${EUREKA_USER:wade}:${EUREKA_PASSWORD:wade2024}@localhost:8761/eureka/
+    instance:
+        prefer-ip-address: true
+
+# JWT Configuration
+wade:
+    jwt:
+        secret: ${JWT_SECRET:wade-super-secret-key-2024-minimum-256-bits-pour-hs256-securite-maximale}
+
+# Actuator
+management:
+    endpoints:
+        web:
+            exposure:
+                include: health,info
+    endpoint:
+        health:
+            show-details: always
+
+# Logging
+logging:
+    level:
+        org.springframework.cloud.gateway: INFO
+        com.wade.gateway: DEBUG

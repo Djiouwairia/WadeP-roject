@@ -1,0 +1,16 @@
+C:\Users\Mamadou\IdeaProjects\wade\WadeP-roject\wade-project\wade-auth-service\src\main\java\com\wade\auth\config\SecurityConfig.java
+C:\Users\Mamadou\IdeaProjects\wade\WadeP-roject\wade-project\wade-auth-service\src\main\java\com\wade\auth\service\EmailService.java
+C:\Users\Mamadou\IdeaProjects\wade\WadeP-roject\wade-project\wade-auth-service\src\main\java\com\wade\auth\controller\AuthController.java
+C:\Users\Mamadou\IdeaProjects\wade\WadeP-roject\wade-project\wade-auth-service\src\main\java\com\wade\auth\config\GlobalExceptionHandler.java
+C:\Users\Mamadou\IdeaProjects\wade\WadeP-roject\wade-project\wade-auth-service\src\main\java\com\wade\auth\WadeAuthServiceApplication.java
+C:\Users\Mamadou\IdeaProjects\wade\WadeP-roject\wade-project\wade-auth-service\src\main\java\com\wade\auth\controller\UserController.java
+C:\Users\Mamadou\IdeaProjects\wade\WadeP-roject\wade-project\wade-auth-service\src\main\java\com\wade\auth\filter\JwtAuthFilter.java
+C:\Users\Mamadou\IdeaProjects\wade\WadeP-roject\wade-project\wade-auth-service\src\main\java\com\wade\auth\repository\RefreshTokenRepository.java
+C:\Users\Mamadou\IdeaProjects\wade\WadeP-roject\wade-project\wade-auth-service\src\main\java\com\wade\auth\dto\ResponseDtos.java
+C:\Users\Mamadou\IdeaProjects\wade\WadeP-roject\wade-project\wade-auth-service\src\main\java\com\wade\auth\enums\UserRole.java
+C:\Users\Mamadou\IdeaProjects\wade\WadeP-roject\wade-project\wade-auth-service\src\main\java\com\wade\auth\entity\User.java
+C:\Users\Mamadou\IdeaProjects\wade\WadeP-roject\wade-project\wade-auth-service\src\main\java\com\wade\auth\config\JwtUtil.java
+C:\Users\Mamadou\IdeaProjects\wade\WadeP-roject\wade-project\wade-auth-service\src\main\java\com\wade\auth\dto\AuthDtos.java
+C:\Users\Mamadou\IdeaProjects\wade\WadeP-roject\wade-project\wade-auth-service\src\main\java\com\wade\auth\service\AuthService.java
+C:\Users\Mamadou\IdeaProjects\wade\WadeP-roject\wade-project\wade-auth-service\src\main\java\com\wade\auth\repository\UserRepository.java
+C:\Users\Mamadou\IdeaProjects\wade\WadeP-roject\wade-project\wade-auth-service\src\main\java\com\wade\auth\entity\RefreshToken.java

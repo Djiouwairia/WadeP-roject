@@ -4,7 +4,8 @@ import com.wade.product.dto.ProductDtos.*;
 import com.wade.product.entity.*;
 import com.wade.product.repository.*;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,9 +17,10 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-@Slf4j
 @Transactional
 public class ProductService {
+
+    private static final Logger log = LoggerFactory.getLogger(ProductService.class);
 
     private final ProduitRepository produitRepo;
     private final CategorieRepository categorieRepo;
@@ -26,7 +28,7 @@ public class ProductService {
     private final MouvementStockRepository mouvementRepo;
 
     // ─────────────────────────────────────────────
-    //  CATÉGORIES
+    // CATÉGORIES
     // ─────────────────────────────────────────────
 
     public CategorieResponse creerCategorie(CreateCategorieRequest req) {
@@ -52,7 +54,7 @@ public class ProductService {
     }
 
     // ─────────────────────────────────────────────
-    //  PRODUITS
+    // PRODUITS
     // ─────────────────────────────────────────────
 
     public ProduitResponse creerProduit(CreateProduitRequest req) {
@@ -122,12 +124,18 @@ public class ProductService {
     public ProduitResponse modifierProduit(Long id, UpdateProduitRequest req) {
         Produit p = produitRepo.findById(id)
                 .orElseThrow(() -> new RuntimeException("Produit introuvable"));
-        if (req.getNom() != null) p.setNom(req.getNom());
-        if (req.getPrixAchat() != null) p.setPrixAchat(req.getPrixAchat());
-        if (req.getPrixVente() != null) p.setPrixVente(req.getPrixVente());
-        if (req.getDescription() != null) p.setDescription(req.getDescription());
-        if (req.getImageUrl() != null) p.setImageUrl(req.getImageUrl());
-        if (req.getCodeBarre() != null) p.setCodeBarre(req.getCodeBarre());
+        if (req.getNom() != null)
+            p.setNom(req.getNom());
+        if (req.getPrixAchat() != null)
+            p.setPrixAchat(req.getPrixAchat());
+        if (req.getPrixVente() != null)
+            p.setPrixVente(req.getPrixVente());
+        if (req.getDescription() != null)
+            p.setDescription(req.getDescription());
+        if (req.getImageUrl() != null)
+            p.setImageUrl(req.getImageUrl());
+        if (req.getCodeBarre() != null)
+            p.setCodeBarre(req.getCodeBarre());
         if (req.getCategorieId() != null) {
             categorieRepo.findById(req.getCategorieId()).ifPresent(p::setCategorie);
         }
@@ -144,7 +152,7 @@ public class ProductService {
     }
 
     // ─────────────────────────────────────────────
-    //  STOCK
+    // STOCK
     // ─────────────────────────────────────────────
 
     public MouvementResponse mouvementStock(MouvementStockRequest req) {
@@ -238,7 +246,7 @@ public class ProductService {
     }
 
     // ─────────────────────────────────────────────
-    //  HELPERS
+    // HELPERS
     // ─────────────────────────────────────────────
 
     private MouvementStock enregistrerMouvement(Long produitId, Long boutiqueId,

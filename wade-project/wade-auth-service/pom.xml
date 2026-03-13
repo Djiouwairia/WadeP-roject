@@ -13,7 +13,7 @@
     <artifactId>wade-auth-service</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <name>wade-auth-service</name>
-    <description>WADE - Authentication & User Management Microservice</description>
+    <description>WADE - Authentication &amp; User Management Microservice</description>
 
     <dependencies>
         <!-- Spring Boot Web -->

@@ -5,23 +5,25 @@ import com.wade.product.service.ProductService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequiredArgsConstructor
 public class ProductController {
 
     private final ProductService productService;
+
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
 
     // ─── PRODUITS ────────────────────────────────────────────────
     @Tag(name = "Produits")
     @RestController
     @RequestMapping("/api/produits")
-    class ProduitApi {
+    public class ProduitApi {
 
         @PostMapping
         @Operation(summary = "Créer un produit")
@@ -70,7 +72,7 @@ public class ProductController {
     @Tag(name = "Catégories")
     @RestController
     @RequestMapping("/api/categories")
-    class CategorieApi {
+    public class CategorieApi {
 
         @PostMapping
         @Operation(summary = "Créer une catégorie")
@@ -99,7 +101,7 @@ public class ProductController {
     @Tag(name = "Stock")
     @RestController
     @RequestMapping("/api/stock")
-    class StockApi {
+    public class StockApi {
 
         @PostMapping("/mouvement")
         @Operation(summary = "Enregistrer un mouvement de stock")

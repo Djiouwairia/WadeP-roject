@@ -11,7 +11,7 @@
     </parent>
 
     <artifactId>wade-api-gateway</artifactId>
-    <n>wade-api-gateway</n>
+    <name>wade-api-gateway</name>
     <description>WADE - API Gateway (Spring Cloud Gateway)</description>
 
     <dependencies>

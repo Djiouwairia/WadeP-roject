@@ -11,7 +11,7 @@
     </parent>
 
     <artifactId>wade-eureka-server</artifactId>
-    <n>wade-eureka-server</n>
+    <name>wade-eureka-server</name>
     <description>WADE - Service Discovery (Eureka Server)</description>
 
     <dependencies>

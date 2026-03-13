@@ -1,0 +1,8 @@
+com\wade\notification\controller\NotificationController.class
+com\wade\notification\repository\NotificationRepository.class
+com\wade\notification\entity\NotificationType.class
+com\wade\notification\controller\NotificationController$ApiResp.class
+com\wade\notification\service\NotificationService.class
+com\wade\notification\WadeNotificationServiceApplication.class
+com\wade\notification\entity\Notification.class
+com\wade\notification\entity\Notification$NotificationBuilder.class
